@@ -1,0 +1,73 @@
+# ==========================================
+# FastAPI
+# ==========================================
+fastapi
+uvicorn[standard]
+python-dotenv
+python-multipart
+aiofiles
+websockets
+
+# ==========================================
+# LangChain & LangGraph
+# ==========================================
+langchain
+langgraph
+langchain-community
+langchain-core
+langchain-groq
+langchain-huggingface
+langchain-text-splitters
+
+# ==========================================
+# Hugging Face
+# ==========================================
+transformers
+huggingface-hub
+sentence-transformers
+accelerate
+
+# ==========================================
+# Vector Database (RAG)
+# ==========================================
+faiss-cpu
+chromadb
+tiktoken
+
+# ==========================================
+# Resume Processing
+# ==========================================
+pypdf
+python-docx
+
+# ==========================================
+# Speech-to-Text
+# ==========================================
+faster-whisper
+
+# ==========================================
+# Database
+# ==========================================
+sqlalchemy
+psycopg2-binary
+
+# ==========================================
+# Authentication
+# ==========================================
+python-jose
+passlib[bcrypt]
+bcrypt
+
+# ==========================================
+# Utilities
+# ==========================================
+tenacity
+requests
+pydantic
+orjson
+
+# ==========================================
+# Optional Computer Vision
+# ==========================================
+opencv-python
+mediapipe
