@@ -1,6 +1,6 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from app.graphs.resume_analyze.application_state import ApplicantState
+from app.graphs.resume.resume_state import ApplicantState
 
 
 def split_document(state: ApplicantState):

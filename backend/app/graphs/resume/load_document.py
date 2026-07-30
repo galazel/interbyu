@@ -3,7 +3,7 @@ import tempfile
 from fastapi import UploadFile
 from langchain_community.document_loaders import PyPDFLoader
 
-from app.graphs.resume_analyze.application_state import ApplicantState
+from app.graphs.resume.resume_state import ApplicantState
 
 
 async def load_document(state: ApplicantState):

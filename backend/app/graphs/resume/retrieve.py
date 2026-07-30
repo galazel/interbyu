@@ -1,4 +1,4 @@
-from app.graphs.resume_analyze.application_state import ApplicantState
+from app.graphs.resume.resume_state import ApplicantState
 
 
 def retrieve(state: ApplicantState):

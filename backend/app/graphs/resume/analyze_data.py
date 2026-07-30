@@ -1,7 +1,7 @@
 from langchain_core.messages import HumanMessage
 
 from app.agents.resume_analyzer import resume_analyzer_agent
-from app.graphs.resume_analyze.application_state import ApplicantState
+from app.graphs.resume.resume_state import ApplicantState
 
 
 def analyze_applicant_detail(state: ApplicantState):

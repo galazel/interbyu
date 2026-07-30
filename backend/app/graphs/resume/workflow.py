@@ -1,13 +1,13 @@
 from langgraph.graph import StateGraph, START, END
 
-from app.graphs.resume_analyze.application_state import ApplicantState
+from app.graphs.resume.resume_state import ApplicantState
 
-from app.graphs.resume_analyze.load_document import load_document
-from app.graphs.resume_analyze.clean_documents import clean_documents
-from app.graphs.resume_analyze.split_documents import split_document
-from app.graphs.resume_analyze.save_chunks import save_document
-from app.graphs.resume_analyze.retrieve import retrieve
-from app.graphs.resume_analyze.analyze_data import analyze_applicant_detail
+from app.graphs.resume.load_document import load_document
+from app.graphs.resume.clean_documents import clean_documents
+from app.graphs.resume.split_documents import split_document
+from app.graphs.resume.save_chunks import save_document
+from app.graphs.resume.retrieve import retrieve
+from app.graphs.resume.analyze_data import analyze_applicant_detail
 
 
 def route_analysis(state: ApplicantState):
@@ -41,7 +41,7 @@ def resume_analyze_graph():
         }
     )
     graph.add_edge("split_document", "save_chunks")
-    graph.add_edge("save_chunks", END)
+    graph.add_edge("save_chunks", "retrieve")
 
     return graph.compile()
 

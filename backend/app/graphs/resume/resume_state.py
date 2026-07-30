@@ -4,18 +4,21 @@ from langchain_core.documents import Document
 from langchain_community.vectorstores import FAISS
 
 from app.schemas.applicant_details import ApplicantDetail
+from app.schemas.criteria import CriteriaResponse
+from app.schemas.question_response import QuestionResponse
 
 
-class ApplicantState(TypedDict, total=False):
+class ResumeState(TypedDict, total=False):
     applicant: ApplicantDetail
-    is_qualified: bool
 
     documents: list[Document]
+
     chunks: list[Document]
 
     vectorstore: FAISS
 
     retrieved_documents: list[Document]
 
-    answer: str
+    questions: QuestionResponse
 
+    criteria: CriteriaResponse
