@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="609703f3-6d4e-4d25-879d-87fd8a3edd72" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/backend/app/graphs/workflow.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/interview.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/interview.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/layouts/main-page.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/pages/applicant/job-page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/services/base.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/services/job-service.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/main.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/main.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,33 +32,118 @@
     </option>
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/frontend" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "galazel"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/galazel/interview.git",
+    "accountId": "df581d3b-63ea-4ae4-aff7-fef596b7ba55"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.5707016909116023" />
+      <entry key="MS500" value="2.5917324943022653" />
+      <entry key="S2" value="3.839541555846462" />
+      <entry key="S5" value="5.129710935922722" />
+      <entry key="S10" value="6.693812228429135" />
+      <entry key="S30" value="13.651097649314975" />
+      <entry key="S60" value="21.281660786340154" />
+      <entry key="M2" value="28.24473120411129" />
+      <entry key="M5" value="34.27433753910635" />
+      <entry key="M10" value="40.395596304755855" />
+      <entry key="M15" value="50.65842654148368" />
+      <entry key="M30" value="93.08055491220199" />
+      <entry key="H1" value="163.6656148935839" />
+      <entry key="H2" value="234.4918614884398" />
+      <entry key="H4" value="286.00522633465096" />
+      <entry key="D1" value="340.56079934849606" />
+      <entry key="W1" value="351.1887993419507" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.87E-322" />
+      <entry key="S5" value="2.403479070383812E-129" />
+      <entry key="S10" value="4.9025290110144255E-65" />
+      <entry key="S30" value="3.6599352421003154E-22" />
+      <entry key="S60" value="1.9134974573030518E-11" />
+      <entry key="M2" value="4.464659871344263E-6" />
+      <entry key="M5" value="0.010163671506442165" />
+      <entry key="M10" value="0.22907117733500157" />
+      <entry key="M15" value="0.8510110901560675" />
+      <entry key="M30" value="4.251711838216237" />
+      <entry key="H1" value="10.948940431778073" />
+      <entry key="H2" value="18.216619111174133" />
+      <entry key="H4" value="23.699272204844547" />
+      <entry key="D1" value="29.632233984067977" />
+      <entry key="W1" value="30.800533027403716" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.4301560766326096" />
+      <entry key="MS500" value="2.5105123215576586" />
+      <entry key="S2" value="3.6780804822346598" />
+      <entry key="S5" value="5.021646934114542" />
+      <entry key="S10" value="6.628924782737365" />
+      <entry key="S30" value="13.624425069925593" />
+      <entry key="S60" value="21.266229657255337" />
+      <entry key="M2" value="28.236063635729145" />
+      <entry key="M5" value="34.2805248345481" />
+      <entry key="M10" value="40.620712173690734" />
+      <entry key="M15" value="51.50304560181824" />
+      <entry key="M30" value="97.31776602582416" />
+      <entry key="H1" value="174.5954119479274" />
+      <entry key="H2" value="252.6922721649964" />
+      <entry key="H4" value="309.693861499445" />
+      <entry key="D1" value="370.19080078570124" />
+      <entry key="W1" value="381.9890004634942" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 0
 }</component>
   <component name="ProjectId" id="3HBzCJy46PqBwbJUSVzYGPIGVnU" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "javascript.preferred.runtime.type.id": "node",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/galazel/PycharmProjects/interview",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "C:\\Users\\galazel\\PycharmProjects\\interview\\frontend\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-245168a56dbd-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.25134.203" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-WS-261.25134.101" />
       </set>
     </attachedChunks>
   </component>
@@ -56,6 +154,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1785356123691</updated>
+      <workItem from="1785463045157" duration="7572000" />
     </task>
     <servers />
   </component>
