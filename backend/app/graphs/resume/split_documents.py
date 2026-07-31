@@ -12,6 +12,7 @@ def split_document(state: ApplicantState):
 
     chunks = splitter.split_documents(
         state["documents"]
+        
     )
 
     return {

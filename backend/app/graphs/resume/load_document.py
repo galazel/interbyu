@@ -16,5 +16,5 @@ async def load_document(state: ApplicantState):
     loader = PyPDFLoader(path)
 
     return {
-        "documents": loader.load()
+        "document": loader.load()
     }

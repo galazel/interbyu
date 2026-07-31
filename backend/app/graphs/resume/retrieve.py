@@ -1,23 +1,45 @@
+from qdrant_client.models import (
+    Filter,
+    FieldCondition,
+    MatchValue,
+)
+from langchain_core.documents import Document
+
+from app.helpers.qdrant import client
 from app.graphs.resume.resume_state import ApplicantState
 
 
 def retrieve(state: ApplicantState):
 
-    retriever = state["vectorstore"].as_retriever(
-        search_kwargs={"k": 5}
+    points, _ = client.scroll(
+        collection_name="resumes",
+        scroll_filter=Filter(
+            must=[
+                FieldCondition(
+                    key="metadata.applicant_id",
+                    match=MatchValue(
+                        value=state["applicant"].id
+                    )
+                )
+            ]
+        ),
+        with_payload=True,
+        with_vectors=False,
+        limit=100,
     )
 
-    query = f"""
-    Applicant Name: {state["applicant"].applicant_name}
-    Applicant Email: {state["applicant"].applicant_email}
+    documents = []
 
-    Find all resume sections related to this applicant, including
-    personal information, skills, education, work experience,
-    projects, and other details.
-    """
+    for point in points:
+        payload = point.payload
 
-    docs = retriever.invoke(query)
+        documents.append(
+            Document(
+                page_content=payload["page_content"],
+                metadata=payload["metadata"],
+            )
+        )
 
     return {
-        "retrieved_documents": docs
+        "retrieved_documents": documents
     }
