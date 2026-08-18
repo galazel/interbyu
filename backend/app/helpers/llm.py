@@ -1,10 +1,9 @@
 from langchain_groq import ChatGroq
-import os
-from dotenv import load_dotenv
-load_dotenv()
+
+from app.core.config import settings
 
 llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    temperature=0.2,
-    api_key=os.getenv("GROQ_API_KEY"),
+    model=settings.llm_model,
+    temperature=settings.llm_temperature,
+    api_key=settings.groq_api_key,
 )

@@ -27,7 +27,6 @@ class ResumeAnalyzeResponse(BaseModel):
 
     strengths: List[str] = Field(
         default_factory=list,
-        min_length=1,
         description="Evidence-based strengths relevant to the job."
     )
 
@@ -56,7 +55,6 @@ class ResumeAnalyzeResponse(BaseModel):
     )
 
     feedback: str = Field(
-        min_length=50,
-        max_length=2000,
+        max_length=6000,
         description="Professional explanation of the hiring decision."
     )

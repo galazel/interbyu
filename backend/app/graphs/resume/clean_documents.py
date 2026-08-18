@@ -1,17 +1,11 @@
-from app.graphs.resume.resume_state import ApplicantState
+from app.graphs.resume.resume_state import ResumeState
 
 
-def clean_documents(state: ApplicantState):
-
+def clean_documents(state: ResumeState) -> dict:
     cleaned = []
 
-    for doc in state["documents"]:
-        text = doc.page_content
-        text = text.replace("\n", " ")
-        text = " ".join(text.split())
-        doc.page_content = text
-        cleaned.append(doc)
+    for document in state["documents"]:
+        document.page_content = " ".join(document.page_content.split())
+        cleaned.append(document)
 
-    return {
-        "documents": cleaned
-    }
+    return {"documents": cleaned}

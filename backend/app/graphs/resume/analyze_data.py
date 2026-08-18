@@ -1,11 +1,10 @@
 from langchain_core.messages import HumanMessage
 
 from app.agents.resume_analyzer import resume_analyzer_agent
-from app.graphs.resume.resume_state import ApplicantState
+from app.graphs.resume.resume_state import ResumeState
 
 
-def analyze_applicant_detail(state: ApplicantState):
-
+def analyze_applicant_detail(state: ResumeState) -> dict:
     resume = "\n\n".join(
         document.page_content
         for document in state["documents"]
@@ -15,10 +14,10 @@ def analyze_applicant_detail(state: ApplicantState):
 
     prompt = f"""
     Evaluate the following applicant against the job.
-    
+
     Job Details:
     {job}
-    
+
     Resume:
     {resume}
     """
@@ -31,6 +30,10 @@ def analyze_applicant_detail(state: ApplicantState):
 
     analysis = result["structured_response"]
 
+    # The full analysis is kept in state. The rejection path needs the gaps,
+    # weaknesses and feedback it carries — discarding it here is what left
+    # rejected applicants with no guidance at all.
     return {
-        "is_qualified": analysis.qualified | "NOT_QUALIFIED"
+        "analysis": analysis,
+        "is_qualified": analysis.qualified,
     }

@@ -23,5 +23,4 @@ Your responsibilities are:
 - Do not make hiring decisions unless explicitly requested.
 - Format the feedback clearly using sections.
 """,
-    response_format=str,
 )

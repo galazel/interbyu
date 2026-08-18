@@ -1,0 +1,102 @@
+# Interbyu, deployable.
+#
+#   cp backend/.env.example backend/.env   # then fill in GROQ_API_KEY
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# The app is then on http://localhost — the web container proxies /api-proxy to
+# the API, so there is one origin and no CORS to configure.
+#
+# Defaults here run the demo configuration: AUTH_MODE=demo (no sign-in) and no
+# JSEARCH_API_KEY (sample job postings). Both are switchable via the environment
+# without touching an image. GROQ_API_KEY has no fallback — nothing AI-powered
+# works without it.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-interbyu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-interbyu}
+      POSTGRES_DB: ${POSTGRES_DB:-interbyu}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-interbyu}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Runs the Alembic migrations once, then exits. The API waits for it to
+  # finish, so a fresh volume comes up with a schema rather than a 500.
+  migrate:
+    build:
+      context: ./backend
+    command: ["alembic", "upgrade", "head"]
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-interbyu}:${POSTGRES_PASSWORD:-interbyu}@postgres:5432/${POSTGRES_DB:-interbyu}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      ENVIRONMENT: production
+      DEBUG: "false"
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-interbyu}:${POSTGRES_PASSWORD:-interbyu}@postgres:5432/${POSTGRES_DB:-interbyu}
+      REDIS_URL: redis://redis:6379/0
+      AUTH_MODE: ${AUTH_MODE:-demo}
+      # Same-origin through the web proxy, so the browser never sends a
+      # cross-origin request and this list stays empty in the normal setup.
+      CORS_ORIGINS: ${CORS_ORIGINS:-[]}
+    volumes:
+      # Whisper and the embedding model are downloaded on first use. Keeping
+      # them on a volume means a restart is seconds, not another download.
+      - model_cache:/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        # Vite bakes these in at build time; changing them needs a rebuild.
+        VITE_API_BASE_URL: /api-proxy
+        VITE_AUTH_MODE: ${AUTH_MODE:-demo}
+        VITE_COGNITO_DOMAIN: ${VITE_COGNITO_DOMAIN:-}
+        VITE_COGNITO_CLIENT_ID: ${VITE_COGNITO_CLIENT_ID:-}
+        VITE_COGNITO_REDIRECT_URI: ${VITE_COGNITO_REDIRECT_URI:-}
+    ports:
+      - "${WEB_PORT:-80}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  model_cache:

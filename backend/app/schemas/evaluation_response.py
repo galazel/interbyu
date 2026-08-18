@@ -55,3 +55,12 @@ class EvaluationResponse(BaseModel):
     passed: bool = Field(
         description="Whether the applicant met the expected standard for this question."
     )
+
+    scored: bool = Field(
+        default=True,
+        description=(
+            "False only when the evaluator was unavailable and this turn could "
+            "not be assessed. Set by the server, never by the model — such turns "
+            "are excluded from the overall score instead of counting as zero."
+        ),
+    )

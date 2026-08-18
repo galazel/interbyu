@@ -28,5 +28,4 @@ interview_agent = create_agent(
     4. Ask if they are ready to begin.
     5. After they confirm, start with the first interview question.
     """,
-    response_format=str,
 )
