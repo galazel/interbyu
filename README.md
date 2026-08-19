@@ -8,12 +8,12 @@ Unlike traditional interview practice tools, Interbyu simulates the entire recru
 
 ---
 # Images
-<img width="1874" height="886" alt="interview5" src="https://github.com/user-attachments/assets/1a56b87a-2344-4de2-8c86-d488f813af36" />
-<img width="1823" height="855" alt="interview6" src="https://github.com/user-attachments/assets/302ea036-a81f-4c9a-b96b-43d098eb177d" />
-<img width="1872" height="905" alt="interview1" src="https://github.com/user-attachments/assets/bc984afe-200f-4671-b53d-780e31b0661d" />
-<img width="1857" height="888" alt="interview2" src="https://github.com/user-attachments/assets/cc1edf78-d298-4190-9398-e577d2cfad90" />
-<img width="1879" height="901" alt="interview3" src="https://github.com/user-attachments/assets/b55aaee4-e1b2-4eeb-8232-cd2fe836d3ca" />
-<img width="1871" height="895" alt="interview4" src="https://github.com/user-attachments/assets/7033d24a-4b30-4e9b-97a9-6d492fd7d29a" />
+<img width="1874" height="886" alt="interview1" src="https://github.com/user-attachments/assets/1a56b87a-2344-4de2-8c86-d488f813af36" />
+<img width="1823" height="855" alt="interview2" src="https://github.com/user-attachments/assets/302ea036-a81f-4c9a-b96b-43d098eb177d" />
+<img width="1872" height="905" alt="interview3" src="https://github.com/user-attachments/assets/bc984afe-200f-4671-b53d-780e31b0661d" />
+<img width="1857" height="888" alt="interview4" src="https://github.com/user-attachments/assets/cc1edf78-d298-4190-9398-e577d2cfad90" />
+<img width="1879" height="901" alt="interview5" src="https://github.com/user-attachments/assets/b55aaee4-e1b2-4eeb-8232-cd2fe836d3ca" />
+<img width="1871" height="895" alt="interview6" src="https://github.com/user-attachments/assets/7033d24a-4b30-4e9b-97a9-6d492fd7d29a" />
 
 
 
