@@ -66,6 +66,11 @@ export function JobDetailPanel({
                     {job.location && <p className="text-muted-foreground">{job.location}</p>}
 
                     <div className="mt-4 flex flex-wrap gap-2">
+                        {job.provider === "sample" && (
+                            <span className="rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-sm font-medium text-violet-700 dark:border-violet-800 dark:bg-violet-950 dark:text-violet-200">
+                                Practice job · sample listing
+                            </span>
+                        )}
                         {job.employment_type && (
                             <span className="rounded-full border px-3 py-1 text-sm">
                                 {job.employment_type}
@@ -98,7 +103,7 @@ export function JobDetailPanel({
                     Practice Interview
                 </button>
 
-                {job.source_url && (
+                {job.source_url && job.provider !== "sample" && (
                     <a
                         href={job.source_url}
                         target="_blank"
