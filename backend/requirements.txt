@@ -41,6 +41,8 @@ python-docx==1.2.0
 # Speech (interview pipeline — Phase 3)
 # ==========================================
 faster-whisper==1.2.1
+# faster-whisper 1.2.1 passes metadata_errors to av.open; PyAV 19 removed it.
+av==18.1.0
 
 # ==========================================
 # Database
