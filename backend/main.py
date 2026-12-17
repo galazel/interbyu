@@ -1,4 +1,5 @@
 import logging
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
@@ -9,6 +10,7 @@ from app.core.config import settings
 from app.graphs.resume.load_document import UnsupportedResumeFormat
 from app.routers import interview, jobs, resume
 from app.services.cache import close_cache
+from app.helpers.speech import get_whisper
 
 logging.basicConfig(
     level=logging.DEBUG if settings.debug else logging.INFO,
@@ -41,6 +43,16 @@ async def lifespan(app: FastAPI):
         logger.warning("JSEARCH_API_KEY is not set. Serving sample job postings.")
     if not settings.redis_url:
         logger.info("Redis not configured. Job responses will not be cached.")
+    # Download/load the speech model while the user prepares an interview,
+    # instead of making their first recorded answer pay the cold-start cost.
+    warmup = asyncio.create_task(asyncio.to_thread(get_whisper))
+    def report_warmup(task: asyncio.Task) -> None:
+        if task.cancelled():
+            return
+        if exc := task.exception():
+            logger.error("Speech model warmup failed: %s", exc)
+
+    warmup.add_done_callback(report_warmup)
     yield
     await close_cache()
     logger.info("Shutting down %s", settings.app_name)

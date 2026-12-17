@@ -56,6 +56,14 @@ export default function InterviewPage() {
     const [isMuted, setIsMuted] = useState(false);
     const [isCameraOff, setIsCameraOff] = useState(false);
     const [level, setLevel] = useState(0);
+    const [submittingSeconds, setSubmittingSeconds] = useState(0);
+
+    useEffect(() => {
+        if (phase !== "submitting") return;
+        setSubmittingSeconds(0);
+        const timer = window.setInterval(() => setSubmittingSeconds((seconds) => seconds + 1), 1000);
+        return () => window.clearInterval(timer);
+    }, [phase]);
 
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const streamRef = useRef<MediaStream | null>(null);
@@ -308,7 +316,7 @@ export default function InterviewPage() {
                 <span className="text-muted-foreground">
                     Question {questionNumber} of {turn.total_questions}
                 </span>
-                <StatusPill phase={phase} lastScore={lastScore} />
+                <StatusPill phase={phase} lastScore={lastScore} submittingSeconds={submittingSeconds} />
             </div>
 
             {error && (
@@ -416,9 +424,11 @@ export default function InterviewPage() {
 function StatusPill({
     phase,
     lastScore,
+    submittingSeconds,
 }: {
     phase: CallPhase;
     lastScore: number | null;
+    submittingSeconds: number;
 }) {
     const label: Record<CallPhase, string> = {
         connecting: "Connecting…",
@@ -440,7 +450,9 @@ function StatusPill({
                 {(phase === "submitting" || phase === "connecting") && (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 )}
-                {label[phase]}
+                {phase === "submitting" && submittingSeconds >= 15
+                    ? `Transcribing and scoring your answer… ${submittingSeconds}s`
+                    : label[phase]}
             </span>
         </span>
     );

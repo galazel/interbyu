@@ -21,6 +21,7 @@ import logging
 import tempfile
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import Any
 
 from app.core.config import settings
@@ -38,8 +39,11 @@ class UnsupportedAudioType(ValueError):
     pass
 
 
+_whisper_lock = Lock()
+
+
 @lru_cache
-def get_whisper() -> Any:
+def _load_whisper() -> Any:
     from faster_whisper import WhisperModel
 
     return WhisperModel(
@@ -47,6 +51,12 @@ def get_whisper() -> Any:
         device=settings.whisper_device,
         compute_type=settings.whisper_compute_type,
     )
+
+
+def get_whisper() -> Any:
+    # lru_cache alone permits concurrent first calls to load separate models.
+    with _whisper_lock:
+        return _load_whisper()
 
 
 def transcribe_file(path: str) -> str:
