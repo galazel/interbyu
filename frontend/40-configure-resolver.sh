@@ -8,4 +8,7 @@ if [ -z "$resolver" ]; then
   echo "No DNS resolver found in /etc/resolv.conf" >&2
   exit 1
 fi
+case "$resolver" in
+  *:*) resolver="[$resolver]" ;;
+esac
 sed -i "s/__DNS_RESOLVER__/$resolver/" /etc/nginx/conf.d/default.conf
