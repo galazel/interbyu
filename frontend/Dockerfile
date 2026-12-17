@@ -34,6 +34,8 @@ FROM nginx:1.27-alpine AS runtime
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY 40-configure-resolver.sh /docker-entrypoint.d/40-configure-resolver.sh
+RUN chmod +x /docker-entrypoint.d/40-configure-resolver.sh
 
 EXPOSE 80
 
