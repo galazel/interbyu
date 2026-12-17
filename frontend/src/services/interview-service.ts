@@ -41,7 +41,8 @@ export async function submitAudioAnswer(
 ): Promise<InterviewTurn> {
     const form = new FormData();
     // The extension matters: the server picks the decoder from it.
-    form.append("audio", recording, "answer.webm");
+    const extension = recording.type.includes("mp4") ? "mp4" : recording.type.includes("ogg") ? "ogg" : "webm";
+    form.append("audio", recording, `answer.${extension}`);
 
     const { data } = await apiClient.post<InterviewTurn>(
         `/api/interviews/${sessionId}/answers/audio`,

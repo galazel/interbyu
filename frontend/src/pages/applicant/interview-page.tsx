@@ -178,7 +178,7 @@ export default function InterviewPage() {
         };
 
         recorder.onstop = () => {
-            const recording = new Blob(chunksRef.current, { type: "audio/webm" });
+            const recording = new Blob(chunksRef.current, { type: recorder.mimeType });
             if (recording.size > 0) {
                 setPhase("submitting");
                 audioMutation.mutate(recording);

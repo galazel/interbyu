@@ -79,6 +79,10 @@ services:
       migrate:
         condition: service_completed_successfully
     restart: unless-stopped
+    networks:
+      default:
+        aliases:
+          - backend.railway.internal
 
   web:
     build:
